@@ -4,10 +4,14 @@ const path = require('node:path');
 const { timingSafeEqual } = require('node:crypto');
 const { capture, trade } = require('./pokedex');
 
-const publicOrigin = process.env.PUBLIC_ORIGIN && new URL(process.env.PUBLIC_ORIGIN);
+const configuredOrigin = process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL;
+if (process.env.RENDER === 'true' && !configuredOrigin) {
+    throw new Error('No se encontró la URL pública de Render. Usa un Web Service o configura PUBLIC_ORIGIN.');
+}
+const publicOrigin = configuredOrigin ? new URL(configuredOrigin) : null;
 const token = process.env.GAME_TOKEN;
 if (publicOrigin && (publicOrigin.protocol !== 'https:' || !token || token.length < 32 || !process.env.DATA_FILE)) {
-    throw new Error('Configura PUBLIC_ORIGIN (HTTPS), GAME_TOKEN (mínimo 32 caracteres) y DATA_FILE (disco persistente).');
+    throw new Error('El modo público requiere una URL HTTPS, GAME_TOKEN (mínimo 32 caracteres) y DATA_FILE.');
 }
 const host = publicOrigin ? '0.0.0.0' : '127.0.0.1';
 const port = Number(process.env.PORT || 8787);
