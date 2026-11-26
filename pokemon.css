@@ -1,0 +1,328 @@
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: transparent;
+      color: #2b2b3a
+    }
+
+    #app {
+      display: flex;
+      height: 100%
+    }
+
+    #stage {
+      flex: 1;
+      position: relative;
+      min-width: 0
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    #fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none
+    }
+
+    #mon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: none;
+      pointer-events: none;
+      transform-origin: center;
+      max-width: none
+    }
+
+    #bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #fffdf3e6;
+      padding: 8px 10px;
+      border: 3px solid #2b2b3a;
+      border-radius: 14px
+    }
+
+    #bar input {
+      font: inherit;
+      font-weight: 600;
+      border: 2px solid #2b2b3a;
+      border-radius: 8px;
+      padding: 5px 9px;
+      width: 140px;
+      color: #2b2b3a;
+      background: #fff
+    }
+
+    #bar button {
+      font: inherit;
+      font-weight: 800;
+      border: 2px solid #2b2b3a;
+      border-radius: 8px;
+      padding: 5px 11px;
+      background: #e8483c;
+      color: #fff;
+      cursor: pointer
+    }
+
+    #bar button.alt {
+      background: #fff;
+      color: #2b2b3a
+    }
+
+    #bar :focus-visible {
+      outline: 3px solid #3a78e0;
+      outline-offset: 2px
+    }
+
+    #st {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 4px
+    }
+
+    #toast {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b2b3a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none;
+      max-width: 90%;
+      width: max-content;
+      text-align: center;
+      overflow-wrap: anywhere
+    }
+
+    #toast.on {
+      opacity: 1
+    }
+
+    #dlg {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(760px, 92%);
+      min-height: 84px;
+      background: #fffdf3;
+      border: 5px solid #2b2b3a;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 3px #e8483c;
+      padding: 20px 24px;
+      font: 13px/1.8 'Press Start 2P', monospace
+    }
+
+    .trade-screen {
+      position: absolute;
+      z-index: 2;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(560px, 94%);
+      padding: clamp(8px, 2vmin, 18px);
+      color: #263056;
+      background: #fff0cb;
+      border: 4px solid #263056;
+      box-shadow: 5px 5px 0 #65818b, inset 0 0 0 3px #f3bf72;
+      pointer-events: none;
+      text-align: center;
+      font: clamp(8px, 1.45vmin, 13px)/1.6 'Press Start 2P', monospace;
+    }
+
+    .trade-title {
+      display: block;
+      padding: 4px;
+      background: #263056;
+      color: #fff0cb;
+    }
+
+    .trade-tracks {
+      position: relative;
+      height: clamp(126px, 28vh, 220px);
+      margin: 8px 0;
+      border: 3px solid #263056;
+      background:
+        linear-gradient(to right, #a6ceb2 0 18%, transparent 18% 82%, #a6ceb2 82%),
+        repeating-linear-gradient(0deg, #cfe0b3 0 3px, #dee8c1 3px 6px);
+    }
+
+    .trade-trainers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .trade-packet {
+      position: absolute;
+      width: 42%;
+      transform: translate(-50%, -50%);
+      animation: trade-cross 3.3s steps(24, end) both;
+    }
+
+    .trade-packet img {
+      width: clamp(38px, 10vh, 82px);
+      height: clamp(38px, 10vh, 82px);
+      object-fit: contain;
+      image-rendering: pixelated;
+      vertical-align: middle;
+    }
+
+    .trade-packet span {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .trade-out {
+      top: 24%;
+      --trade-start: 23%;
+      --trade-end: 77%;
+    }
+
+    .trade-in {
+      top: 76%;
+      --trade-start: 77%;
+      --trade-end: 23%;
+    }
+
+    @keyframes trade-cross {
+      0%, 23% { left: var(--trade-start); }
+      77%, 100% { left: var(--trade-end); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trade-packet {
+        animation: none;
+        left: var(--trade-end);
+      }
+    }
+
+    #panel {
+      width: 320px;
+      background: #fffdf3;
+      border-left: 5px solid #2b2b3a;
+      padding: 14px;
+      overflow: auto
+    }
+
+    #panel h2 {
+      font-size: 15px;
+      margin: 2px 0 8px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between
+    }
+
+    #panel ul {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0
+    }
+
+    #panel li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      margin-bottom: 5px;
+      background: #fff;
+      border: 2px solid #e3dcc8;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    #panel li span:last-child:not(:first-child) {
+      margin-left: auto
+    }
+
+    #trade-offers li {
+      display: grid;
+      gap: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .trade-offer-pokemon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #trade-offers code {
+      justify-self: start;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: #eceef6;
+      color: #263056;
+      user-select: all;
+    }
+
+    #panel .dim {
+      opacity: .55;
+      background: none;
+      border-style: dashed
+    }
+
+    #panel img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      flex: none
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid #2b2b3a;
+      display: inline-block
+    }
+
+    #cur {
+      font-weight: 800;
+      font-size: 17px;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      background: #ffe9e6;
+      border: 2px solid #e8483c;
+      border-radius: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .nopanel #panel {
+      display: none
+    }
+
+    @media (max-width:760px) {
+      #panel {
+        display: none
+      }
+    }
