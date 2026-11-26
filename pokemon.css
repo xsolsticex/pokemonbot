@@ -282,6 +282,44 @@
       user-select: all;
     }
 
+    .command-guide {
+      margin-bottom: 16px;
+      padding: 9px 10px;
+      background: #fff;
+      border: 2px solid #e3dcc8;
+      border-radius: 10px;
+    }
+
+    .command-guide summary {
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .command-guide h3 {
+      margin: 12px 0 4px;
+      color: #263056;
+      font-size: 13px;
+    }
+
+    .command-guide dl {
+      display: grid;
+      gap: 4px 8px;
+      grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+      align-items: baseline;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .command-guide code {
+      color: #263056;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .command-guide dd {
+      margin: 0;
+    }
+
     #panel .dim {
       opacity: .55;
       background: none;

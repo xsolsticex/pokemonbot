@@ -268,7 +268,6 @@ function exportPlayers() {
 /* ================= INTERCAMBIOS ================= */
 let tradeOffers = new Map();
 const TRADE_DURATION_MS = 10 * 60 * 1000;
-const TRADE_HELP = '!ofrecer <Pokémon> <Pokémon buscado> · !aceptar <código> · !coleccion · !tengo <Pokémon>';
 let tradeExpiryTimer;
 
 async function tradePokemon(input) {
@@ -579,7 +578,7 @@ async function pump() {
         await sleep(CFG.GAP_MS);
     }
     running = false;
-    say('!capturar para entrar · !captura para lanzar · !tienda · !intercambio');
+    say('Escribe !capturar para entrar en la cola.');
 }
 
 function rollCatch(mon, b) {
@@ -947,10 +946,10 @@ function onChat(name, color, text, key = name.toLowerCase(), isModerator = false
         saveWallets(target);
         toast(`@${target} recibe ${quantity} monedas. Saldo: ${balance}.`);
     } else if (command === '!ofrecer') {
-        if (!type || !amount || extra.length) { toast(TRADE_HELP); return; }
+        if (!type || !amount || extra.length) { toast('Uso: !ofrecer <Pokémon que das> <Pokémon que buscas>'); return; }
         return offerTrade(key, type, amount);
     } else if (command === '!aceptar') {
-        if (!type || amount !== undefined) { toast(TRADE_HELP); return; }
+        if (!type || amount !== undefined) { toast('Uso: !aceptar <código de la oferta>'); return; }
         return acceptTrade(key, type);
     } else if (command === '!testintercambio') {
         if (key !== chan && !isModerator) return;
@@ -958,7 +957,7 @@ function onChat(name, color, text, key = name.toLowerCase(), isModerator = false
         return animateTrade(`@${key}`, 'Entrenador de prueba',
             { id: 25, name: 'Pikachu' }, { id: 133, name: 'Eevee' }, true);
     } else if (command === '!intercambio') {
-        toast(TRADE_HELP);
+        toast('Publica con !ofrecer pikachu eevee. Usa !aceptar <código> para aceptar una oferta del panel.', 8000);
     } else if (command === '!tengo') {
         if (!type || amount !== undefined) { toast('Uso: !tengo <Pokémon>'); return; }
         return showPokemonCount(key, type);
@@ -1097,7 +1096,7 @@ async function start() {
         if (!hostedGame || gameToken) connect(urlChannel);
     }
 
-    resize(); renderPanel(); initDex(); say('!capturar para entrar · !captura para lanzar · !tienda · !intercambio');
+    resize(); renderPanel(); initDex(); say('Escribe !capturar para entrar en la cola.');
     requestAnimationFrame(loop);
 }
 start();
